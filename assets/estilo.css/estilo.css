@@ -1,0 +1,193 @@
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  -webkit-box-sizing: border-box;
+          box-sizing: border-box;
+  vertical-align: baseline;
+  scroll-behavior: smooth;
+}
+
+img, picture, video, iframe, figure {
+  max-width: 100%;
+  width: 100%;
+  display: block;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center center;
+     object-position: center center;
+}
+
+a {
+  display: block;
+}
+
+p a {
+  display: inline;
+}
+
+li {
+  list-style-type: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, a, strong, blockquote, i, b, u, em {
+  font-size: 1em;
+  font-weight: inherit;
+  font-style: inherit;
+  text-decoration: none;
+  color: inherit;
+}
+
+blockquote:before, blockquote:after, q:before, q:after {
+  content: "";
+  content: none;
+}
+
+form, input, textarea, select, button, label {
+  font-family: inherit;
+  font-size: inherit;
+  -ms-hyphens: auto;
+      hyphens: auto;
+  background-color: transparent;
+  display: block;
+  color: inherit;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none;
+}
+
+table, tr, td {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+svg {
+  width: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+body {
+  font-size: 100%;
+  min-height: 100vh;
+  -ms-hyphens: auto;
+      hyphens: auto;
+  font-smooth: always;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  word-break: keep-all;
+}
+
+html {
+  scrollbar-width: thin; /* Firefox */
+  scrollbar-color: #b3b3b3 #25252a; /* Firefox: thumb color / track color */
+}
+
+/* Para navegadores basados en WebKit (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 12px; /* ancho de la barra */
+}
+
+::-webkit-scrollbar-track {
+  background: #25252a; /* fondo del track */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #b3b3b3; /* color de la barra */
+  border-radius: 6px; /* esquinas redondeadas */
+  border: 3px solid #25252a; /* espacio alrededor */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #b3b3b3; /* color al pasar el mouse */
+}
+
+* {
+  word-break: keep-all;
+  scrollbar-width: none;
+}
+* ::-webkit-scrollbar {
+  width: 0px;
+  background: transparent; /* opcional, lo hace invisible */
+}
+* p {
+  font-family: "monserrat", "Roboto", sans-serif;
+  font-family: Montserrat, sans-serif;
+}
+
+header .header-contenedor {
+  background-color: crimson;
+  width: 100%;
+  height: 10vh;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-flow: row wrap;
+          flex-flow: row wrap;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  -webkit-transition: 0.7s;
+  transition: 0.7s;
+  padding: 1em;
+}
+@ingl .logo-encabezado {
+  header .header-contenedor {
+    background-color: black;
+    height: 10vh;
+  }
+  header .header-contenedor img {
+    width: 10vw;
+  }
+}
+header .header-contenedor .icono-hambuerguesa {
+  background-color: brown;
+}
+header .header-contenedor .icono-hambuerguesa .button {
+  display: block;
+  cursor: pointer;
+}
+@media screen and (max-width: 1200px) {
+  header .header-contenedor .icono-hambuerguesa .button {
+    display: block;
+  }
+}
+header .header-contenedor .icono-hambuerguesa .svg {
+  width: 2em;
+  height: 2em;
+  fill: beige;
+}
+header #header-computadora {
+  display: block;
+}
+@media screen and (max-width: 1200px) {
+  header #header-computadora {
+    display: none;
+  }
+}
+header #header-celular {
+  display: none;
+}
+@media screen and (max-width: 1200px) {
+  header #header-celular {
+    display: block;
+  }
+}
+
+.estilo-index main .hero .contenedor-hero {
+  background-color: aquamarine;
+  height: 20vh;
+}

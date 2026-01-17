@@ -1,0 +1,26 @@
+@mixin flexible( $dire, $wrap, $just, $aling ){
+	display: flex;
+	flex-flow: $dire $wrap;
+	justify-content: $just;
+	align-items: $aling;
+}
+
+@mixin grid ($columnas , $espacio){
+	display: grid;
+	grid-template-columns: repeat($columnas, 1fr);
+	gap: $espacio;	
+
+	@media screen and (max-width: 480px){
+		grid-template-columns: 1fr;
+		gap: 0em;
+	}
+}
+
+@mixin media(){
+	@media screen and (max-width: 1200px) {
+		@content
+	}
+	
+}
+
+

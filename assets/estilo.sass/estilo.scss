@@ -1,0 +1,116 @@
+@import "imports/_mixins", "imports/_variables", "imports/_reset", "imports/_keyframes";
+
+*{
+    word-break: keep-all;
+    scrollbar-width: none;
+
+    ::-webkit-scrollbar {
+        width: 0px;
+        background: transparent; /* opcional, lo hace invisible */
+    }
+
+    p{
+    font-family: 'monserrat', 'Roboto', sans-serif;
+    font-family: Montserrat, sans-serif;
+}
+}
+
+header{
+
+    .header-contenedor{
+        background-color: crimson;
+        width: 100%;
+        height: 10vh;
+        @include flexible(row , wrap, space-between, center);
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 1000;
+        transition: 0.7s;
+        padding: 1em;
+        @ingl
+
+        .logo-encabezado{
+            background-color: black;
+            height: 10vh;
+
+            img{
+                width: 10vw;
+            }
+        }
+
+        .icono-hambuerguesa{
+            background-color: brown;
+
+            .button{
+                display: block;
+                cursor: pointer;
+                @include media{
+                    display: block;
+                }
+            }
+
+            .svg{
+                width: 2em;
+                height: 2em;
+                fill: beige;
+            }
+
+        }
+    }
+
+    #header-computadora{
+                display: block;
+            
+
+         @include media{
+                display: none;
+            }
+
+    }
+
+    #header-celular{
+        display: none;
+         
+        @include media{
+                display: block;
+            }
+
+    }
+
+}
+
+//-------------------------------------------------------------------------------------------------------------------------------------
+//------------------------------------INDEX--------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------------------------
+
+.estilo-index{
+main{
+
+    .hero{
+
+        .contenedor-hero{
+            background-color: aquamarine;
+            height: 20vh;
+
+            .video-hero{
+
+            }
+
+            .capa-video-hero{
+
+            }
+
+            .logo-video-hero{
+
+            }
+
+        }
+    }
+}
+}
+
+
+//-------------------------------------------------------------------------------------------------------------------------------------
+//------------------------------------GALERIA--------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------------------------------------------------------------------------

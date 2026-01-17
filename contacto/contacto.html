@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Rizzi Group Orlando</title>
+  <link rel="stylesheet" href="/contacto/css/contacto.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.css"/>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body>
+  <header class="contacto-header">
+    <div class="overlay"></div>
+    <div class="header-text">
+      <h1>Contacto</h1>
+      <p>
+        Completa el formulario y uno de nuestros asesores se pondrá en contacto contigo en menos de 24 horas para resolver tus dudas, enviarte información detallada de inversión y mostrarte cómo asegurar tu lugar en <strong>Rizzi Group Orlando</strong>.
+      </p>
+    </div>
+  </header>
+
+  <section class="contacto-formulario">
+    <h2>¡Ponte en contacto con nosotros!</h2>
+ <form class="formulario" id="contactForm" action="/send_email.php" method="POST">
+           <input type="text" name="nombre" placeholder="Nombre y Apellido" required>
+      <input type="email" name="correo" placeholder="Correo electrónico" required>
+      <input type="tel" id="phone" name="telefono" placeholder="Teléfono" required>
+      <input type="text" name="pais" placeholder="Pais desde el que nos habla" required>
+      <textarea name="comentarios" placeholder="Comentarios"></textarea>
+
+    <div class="g-recaptcha" data-sitekey="6Le-zQQsAAAAAIIDfGsSgwqdgGNm0F41rVot-Joh"></div>
+
+    <button type="submit">Enviar mensaje</button>
+    <p id="formMsg" class="form-message"></p>
+  </form>
+</section>
+
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contactForm');
+    const msg = document.getElementById('formMsg');
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        msg.textContent = 'Enviando mensaje...';
+        msg.style.color = '#007bff';
+
+        // --- 1. VALIDACIÓN BÁSICA Y CAPTCHA (Igual que antes) ---
+        const telefono = form.telefono.value.trim();
+        if (!telefono) {
+            msg.textContent = 'Por favor, ingresá un número de teléfono.';
+            msg.style.color = 'red';
+            return;
+        }
+
+        const captchaResponse = grecaptcha.getResponse();
+        if (!captchaResponse) {
+            msg.textContent = 'Por favor, completá la verificación de captcha.';
+            msg.style.color = 'red';
+            return;
+        }
+        
+        // --- 2. PREPARACIÓN DE DATOS (AHORA EN JSON) ---
+        const payload = {
+            nombre: form.nombre.value,
+            correo: form.correo.value,
+            telefono: form.telefono.value,
+            pais: form.pais.value,
+            comentarios: form.comentarios.value,
+            // ¡CLAVE! El nombre de la respuesta de ReCAPTCHA
+            'g-recaptcha-response': captchaResponse 
+        };
+
+        // --- 3. ENVÍO (Ahora con cabecera Content-Type: application/json) ---
+        try {
+            const res = await fetch(form.action, {
+                method: 'POST',
+                // ESTO ES CRUCIAL PARA QUE PHP LEA JSON
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+            
+            const data = await res.json();
+
+            if (data.success) {
+                msg.textContent = '✅ ' + data.message;
+                msg.style.color = 'green';
+                form.reset();
+                grecaptcha.reset();
+            } else {
+                msg.textContent = '❌ ' + data.message;
+                msg.style.color = 'red';
+                grecaptcha.reset();
+            }
+        } catch (err) {
+             // El error de conexión debería desaparecer con este método de envío
+            console.error(err); 
+            msg.textContent = '❌ Error de conexión al servidor. Verificá los archivos PHP.';
+            msg.style.color = 'red';
+        }
+    });
+});
+</script>
+
+</body>
+</html>
